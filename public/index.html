@@ -31,6 +31,7 @@ button.go{background:#b8432f;border-color:#b8432f;font-size:22px;padding:12px;fo
 #flash{inset:0;background:radial-gradient(transparent 45%,#b8432f);opacity:0;transition:opacity .25s}
 #sens{padding:0;width:150px}#sb th{color:#9a9c86;font-weight:700}
 #score{top:46px;left:0;right:0;text-align:center;font-size:28px;font-weight:700}
+#lock{bottom:26%;left:0;right:0;text-align:center;font-size:24px;color:#c8a64b}
 </style></head><body>
 <canvas id="c"></canvas>
 <div id="menu">
@@ -52,7 +53,7 @@ button.go{background:#b8432f;border-color:#b8432f;font-size:22px;padding:12px;fo
 <div id="hud" hidden>
  <div id="cross"></div><div id="info"></div><div id="score"></div><button id="leave" data-i="leave"></button><div id="feed"></div>
  <div id="bars"><div class="bar"><i id="hp"></i><b id="hpt"></b></div><div class="bar"><i id="rl"></i><b data-i="rld"></b></div></div><div id="flash"></div>
- <canvas id="mm" width="150" height="150"></canvas><div id="sb" hidden></div><div id="banner"></div><div id="dead" hidden data-i="dead"></div>
+ <canvas id="mm" width="150" height="150"></canvas><div id="sb" hidden></div><div id="banner"></div><div id="dead" hidden data-i="dead"></div><div id="lock" hidden data-i="click"></div>
 </div>
 <script>addEventListener("error",function(e){var m=document.getElementById("msg");if(m)m.textContent="Error: "+e.message})</script>
 <script src="config.js"></script><script src="https://cdn.jsdelivr.net/npm/socket.io-client@4.7.5/dist/socket.io.min.js"></script><script src="shared.js"></script>
