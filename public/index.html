@@ -30,6 +30,7 @@ button.go{background:#b8432f;border-color:#b8432f;font-size:22px;padding:12px;fo
 #cross::after{content:"";position:absolute;inset:8px;background:#c8a64b;border-radius:50%}
 #flash{inset:0;background:radial-gradient(transparent 45%,#b8432f);opacity:0;transition:opacity .25s}
 #sens{padding:0;width:150px}#sb th{color:#9a9c86;font-weight:700}
+#score{top:46px;left:0;right:0;text-align:center;font-size:28px;font-weight:700}
 </style></head><body>
 <canvas id="c"></canvas>
 <div id="menu">
@@ -37,6 +38,7 @@ button.go{background:#b8432f;border-color:#b8432f;font-size:22px;padding:12px;fo
  <h2 data-i="nick"></h2><input id="nick" maxlength="14">
  <div class="row"><button data-l="en">English</button><button data-l="cs">Čeština</button></div>
  <h2 data-i="map"></h2><div class="row" id="maps"></div>
+ <h2 data-i="mode"></h2><div class="row" id="modes"></div>
  <h2 data-i="tank"></h2><div class="row" id="tanks"></div><p id="tstat"></p>
  <h2 data-i="quality"></h2><div class="row"><button data-q="0" data-i="low"></button><button data-q="1" data-i="high"></button></div>
  <button class="go" id="quick" data-i="quick"></button>
@@ -48,7 +50,7 @@ button.go{background:#b8432f;border-color:#b8432f;font-size:22px;padding:12px;fo
  <div><span data-i="sens"></span><input id="sens" type="range" min="1" max="6" step=".5"></div>
  <div><button id="kreset" data-i="reset"></button><button id="kclose" data-i="close"></button></div></div>
 <div id="hud" hidden>
- <div id="cross"></div><div id="info"></div><button id="leave" data-i="leave"></button><div id="feed"></div>
+ <div id="cross"></div><div id="info"></div><div id="score"></div><button id="leave" data-i="leave"></button><div id="feed"></div>
  <div id="bars"><div class="bar"><i id="hp"></i><b id="hpt"></b></div><div class="bar"><i id="rl"></i><b data-i="rld"></b></div></div><div id="flash"></div>
  <canvas id="mm" width="150" height="150"></canvas><div id="sb" hidden></div><div id="banner"></div><div id="dead" hidden data-i="dead"></div>
 </div>
