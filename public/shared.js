@@ -2,14 +2,18 @@
 var SH={
  MAX:6,
  TANKS:{
-  scout:{hp:90,spd:16,dmg:18,rld:0.9,col:0x8a9a5b},
-  medium:{hp:140,spd:12,dmg:30,rld:1.6,col:0x6b7a4a},
-  heavy:{hp:230,spd:8,dmg:55,rld:2.8,col:0x5a5f66},
-  destroyer:{hp:110,spd:10,dmg:80,rld:4,col:0x7a6a4a}},
+  scout:{mz:3.4,hp:90,spd:16,dmg:18,rld:0.9,col:0x8a9a5b},
+  medium:{mz:3.9,hp:140,spd:12,dmg:30,rld:1.6,col:0x6b7a4a},
+  heavy:{mz:4.7,hp:230,spd:8,dmg:55,rld:2.8,col:0x5a5f66},
+  destroyer:{mz:5.5,hp:110,spd:10,dmg:80,rld:4,col:0x7a6a4a}},
  MAPS:{
   moscow:{ground:0xdfe6ea,sky:0xb9c6d0,bld:[0x8c2f2f,0xc9b79c,0x6e7478],h:[6,14],rub:0x555a5e,dome:1},
   newyork:{ground:0x3b3f44,sky:0x7aa0c8,bld:[0x5c6b7a,0x8a97a3,0x3e4a56],h:[16,42],rub:0x22262a},
   berlin:{ground:0x7d7a6e,sky:0xa8a59a,bld:[0x9a8f80,0x6d6558,0x84796a],h:[3,9],rub:0x5b5448,tower:1}},
+ points:function(boxes){
+  var p=[{x:0,z:0}],free=function(x,z){return!boxes.some(function(b){return Math.abs(x-b.x)<b.w/2+9&&Math.abs(z-b.z)<b.d/2+9})};
+  [90,270].forEach(function(d){for(var a=d;a<d+180;a+=12){var x=Math.sin(a*Math.PI/180)*52,z=Math.cos(a*Math.PI/180)*52;if(free(x,z)){p.push({x:x,z:z});break}}});
+  return p},
  rng:function(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}},
  build:function(m){
   var R=SH.rng(m.length*7919),M=SH.MAPS[m],b=[],pick=function(a){return a[Math.floor(R()*a.length)]};
